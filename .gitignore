@@ -1,0 +1,32 @@
+# Environment & secrets
+.env
+.env.local
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local caches & Hugging Face
+.cache/
+.huggingface/
+*.faiss
+*.pkl
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

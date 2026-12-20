@@ -1,0 +1,362 @@
+[
+  {
+    "id": "q01",
+    "question": "Which research paper authors popularized Retrieval-Augmented Generation and in what year?",
+    "expected_pages": [1],
+    "reference_answer": "Lewis et al. popularized RAG in 2020.",
+    "key_terms": ["Lewis", "2020"],
+    "category": "fact",
+    "answerable": true
+  },
+  {
+    "id": "q02",
+    "question": "What are the three failure modes of standalone LLMs that RAG helps solve?",
+    "expected_pages": [1],
+    "reference_answer": "Knowledge cutoffs, fabricated numbers or citations (hallucinations), and weak traceability to source pages.",
+    "key_terms": ["cutoffs", "fabrication", "traceability"],
+    "category": "conceptual",
+    "answerable": true
+  },
+  {
+    "id": "q03",
+    "question": "Why can operators update knowledge rapidly in RAG compared to fine-tuning?",
+    "expected_pages": [1],
+    "reference_answer": "Because RAG separates storage from reasoning, allowing individual documents to be updated or deleted without retraining the generator.",
+    "key_terms": ["separates", "retraining"],
+    "category": "conceptual",
+    "answerable": true
+  },
+  {
+    "id": "q04",
+    "question": "Below what extracted character count per page does a production ingestion pipeline typically trigger OCR?",
+    "expected_pages": [2],
+    "reference_answer": "Pages yielding fewer than 60 extracted characters are routed to OCR engines such as Tesseract or PaddleOCR.",
+    "key_terms": ["60", "OCR", "Tesseract"],
+    "category": "fact",
+    "answerable": true
+  },
+  {
+    "id": "q05",
+    "question": "What parsing hazards occur in two-column academic papers?",
+    "expected_pages": [2],
+    "reference_answer": "Naive extractors can interleave left and right columns, leave running headers/footers, and split hyphenated words across lines.",
+    "key_terms": ["interleave", "headers", "hyphen"],
+    "category": "conceptual",
+    "answerable": true
+  },
+  {
+    "id": "q06",
+    "question": "Which tools are recommended for handling tables and complex layouts beyond plain pypdf extraction?",
+    "expected_pages": [2],
+    "reference_answer": "Layout-aware parsers such as Unstructured, Docling, or vision-language models (VLMs) that serialize tables into Markdown or JSON.",
+    "key_terms": ["Unstructured", "Docling", "Markdown"],
+    "category": "fact",
+    "answerable": true
+  },
+  {
+    "id": "q07",
+    "question": "What happens when PDF chunks are made too large (around 1,500 tokens) or too small (under 150 tokens)?",
+    "expected_pages": [3],
+    "reference_answer": "Overly large chunks dilute vector specificity across unrelated topics, while tiny chunks cut off definitions, pronouns, and caveats.",
+    "key_terms": ["dilute", "definitions", "pronouns"],
+    "category": "comparison",
+    "answerable": true
+  },
+  {
+    "id": "q08",
+    "question": "What percentage of chunk overlap is recommended to protect facts sitting on split boundaries?",
+    "expected_pages": [3],
+    "reference_answer": "A 10% to 20% token overlap (about 50 to 100 tokens for a 500-token chunk).",
+    "key_terms": ["10%", "20%", "50", "100"],
+    "category": "fact",
+    "answerable": true
+  },
+  {
+    "id": "q09",
+    "question": "Why is a tokenizer like cl100k_base preferred over raw character counting when splitting text?",
+    "expected_pages": [3],
+    "reference_answer": "Character counts produce uneven chunks across prose, code, and numbers; tiktoken aligns chunk budgets with LLM context windows.",
+    "key_terms": ["tiktoken", "cl100k_base", "context"],
+    "category": "conceptual",
+    "answerable": true
+  },
+  {
+    "id": "q10",
+    "question": "How do Siamese bi-encoder architectures keep query-time latency low?",
+    "expected_pages": [4],
+    "reference_answer": "Passages are embedded once during ingestion, so at query time only the short question needs to be encoded before fast vector search.",
+    "key_terms": ["precomputed", "independently", "ingestion"],
+    "category": "conceptual",
+    "answerable": true
+  },
+  {
+    "id": "q11",
+    "question": "Compare the vector dimensions and parameter counts of all-MiniLM-L6-v2, bge-small-en-v1.5, and all-mpnet-base-v2.",
+    "expected_pages": [4],
+    "reference_answer": "all-MiniLM-L6-v2 has 384d and ~22M params; bge-small-en-v1.5 has 384d and ~33M params; all-mpnet-base-v2 has 768d and ~110M params.",
+    "key_terms": ["384", "22M", "33M", "768", "110M"],
+    "category": "comparison",
+    "answerable": true
+  },
+  {
+    "id": "q12",
+    "question": "What formula converts squared Euclidean distance of unit-normalized vectors into cosine similarity?",
+    "expected_pages": [4],
+    "reference_answer": "cos_sim(a, b) = 1 - (||a - b||^2 / 2).",
+    "key_terms": ["cos_sim", "1 -", "/ 2"],
+    "category": "fact",
+    "answerable": true
+  },
+  {
+    "id": "q13",
+    "question": "Why is an exact flat FAISS index suitable for single-document apps under 10,000 chunks?",
+    "expected_pages": [5],
+    "reference_answer": "IndexFlatL2 or IndexFlatIP runs brute-force search in under 5 ms on CPU with 100% recall, zero training overhead, and no external daemon.",
+    "key_terms": ["5 ms", "100%", "recall", "IndexFlat"],
+    "category": "conceptual",
+    "answerable": true
+  },
+  {
+    "id": "q14",
+    "question": "How do HNSW, IVF, and Product Quantization accelerate large-scale vector search?",
+    "expected_pages": [5],
+    "reference_answer": "HNSW uses a multi-layer proximity graph, IVF partitions vectors into Voronoi cells searched via nprobe, and PQ compresses storage 4x to 16x.",
+    "key_terms": ["HNSW", "Voronoi", "nprobe", "16x"],
+    "category": "comparison",
+    "answerable": true
+  },
+  {
+    "id": "q15",
+    "question": "Which distributed vector stores are listed for multi-tenant workloads beyond tens of millions of chunks?",
+    "expected_pages": [5],
+    "reference_answer": "Qdrant, Milvus, Weaviate, and Pinecone.",
+    "key_terms": ["Qdrant", "Milvus", "Weaviate", "Pinecone"],
+    "category": "fact",
+    "answerable": true
+  },
+  {
+    "id": "q16",
+    "question": "What is the 'lost in the middle' phenomenon when retrieving too many chunks?",
+    "expected_pages": [6],
+    "reference_answer": "Documented by Liu et al. (2023), LLMs tend to overlook relevant facts located midway inside long prompts, so K between 3 and 5 works better.",
+    "key_terms": ["Liu", "2023", "3", "5"],
+    "category": "fact",
+    "answerable": true
+  },
+  {
+    "id": "q17",
+    "question": "Why must similarity abstention thresholds be calibrated separately for each embedding model?",
+    "expected_pages": [6],
+    "reference_answer": "Different models produce different score distributions; BGE cosine scores compress higher than MiniLM scores.",
+    "key_terms": ["BGE", "MiniLM", "compress"],
+    "category": "conceptual",
+    "answerable": true
+  },
+  {
+    "id": "q18",
+    "question": "What does Maximal Marginal Relevance (MMR) optimize when lambda is set to 0.7?",
+    "expected_pages": [6],
+    "reference_answer": "It balances query relevance against redundancy between retrieved chunks, encouraging excerpts from distinct sections and pages.",
+    "key_terms": ["diversity", "redundancy", "0.7"],
+    "category": "conceptual",
+    "answerable": true
+  },
+  {
+    "id": "q19",
+    "question": "Why do dense bi-encoders struggle with error codes like ERR_SSL_409 or exact SKU numbers?",
+    "expected_pages": [7],
+    "reference_answer": "Bi-encoders compress text into broad semantic concepts, losing precision on exact lexical identifiers where BM25 excels via IDF weighting.",
+    "key_terms": ["BM25", "IDF", "exact"],
+    "category": "conceptual",
+    "answerable": true
+  },
+  {
+    "id": "q20",
+    "question": "Write the Reciprocal Rank Fusion (RRF) scoring equation and its typical smoothing constant.",
+    "expected_pages": [7],
+    "reference_answer": "RRF_score(d) = sum of 1 / (k + rank(d)), where k is commonly set to 60.",
+    "key_terms": ["rank", "60"],
+    "category": "fact",
+    "answerable": true
+  },
+  {
+    "id": "q21",
+    "question": "Why do teams use two-stage retrieval with a cross-encoder reranker instead of scanning the full corpus?",
+    "expected_pages": [7],
+    "reference_answer": "Cross-encoders compute full self-attention over query+chunk pairs and are slow on whole databases, so they rerank top-20 fast candidates down to 4.",
+    "key_terms": ["self-attention", "20", "4"],
+    "category": "comparison",
+    "answerable": true
+  },
+  {
+    "id": "q22",
+    "question": "What four core rules should a grounded RAG system prompt enforce?",
+    "expected_pages": [8],
+    "reference_answer": "Use only provided context, prohibit outside knowledge, return an explicit abstention phrase if unsupported, and cite page numbers inline.",
+    "key_terms": ["exclusively", "abstention", "citations"],
+    "category": "conceptual",
+    "answerable": true
+  },
+  {
+    "id": "q23",
+    "question": "What LLM temperature setting is recommended for reproducible factual Q&A?",
+    "expected_pages": [8],
+    "reference_answer": "Temperature 0.0 (deterministic/greedy decoding) to minimize drift and improve citation compliance.",
+    "key_terms": ["0.0", "deterministic"],
+    "category": "fact",
+    "answerable": true
+  },
+  {
+    "id": "q24",
+    "question": "How can an uploaded PDF execute a prompt injection attack and how should apps defend against it?",
+    "expected_pages": [8],
+    "reference_answer": "Hidden text can instruct the LLM to ignore rules or leak prompts; defend by treating chunks strictly as passive data and avoiding unrestricted tools.",
+    "key_terms": ["hidden", "passive", "tools"],
+    "category": "conceptual",
+    "answerable": true
+  },
+  {
+    "id": "q25",
+    "question": "Why is Groq frequently chosen for interactive student RAG demos?",
+    "expected_pages": [9],
+    "reference_answer": "Groq LPUs run models like llama-3.1-8b-instant at hundreds of tokens per second with sub-second latency and a generous free tier.",
+    "key_terms": ["LPUs", "free", "llama-3.1-8b-instant"],
+    "category": "fact",
+    "answerable": true
+  },
+  {
+    "id": "q26",
+    "question": "Which local port does Ollama listen on and what CPU generation speed can laptops expect?",
+    "expected_pages": [9],
+    "reference_answer": "Ollama serves on port 11434; 4-bit quantized 3B-8B models run at roughly 5 to 15 tokens per second on CPU-only laptops.",
+    "key_terms": ["11434", "5", "15"],
+    "category": "fact",
+    "answerable": true
+  },
+  {
+    "id": "q27",
+    "question": "How do you decide whether a bad RAG answer is a retrieval bug or a generation bug?",
+    "expected_pages": [10],
+    "reference_answer": "Measure Hit@5 separately: low Hit@5 means fix chunking/embeddings/retrieval; high Hit@5 with wrong answers means tighten prompts or upgrade the LLM.",
+    "key_terms": ["Hit@5", "prompt", "generator"],
+    "category": "conceptual",
+    "answerable": true
+  },
+  {
+    "id": "q28",
+    "question": "What is the difference between Hit Rate@K and Mean Reciprocal Rank (MRR)?",
+    "expected_pages": [10],
+    "reference_answer": "Hit Rate@K checks whether the gold page appears anywhere in top-K; MRR averages 1/rank of the first correct chunk to reward higher placement.",
+    "key_terms": ["fraction", "1 / rank", "top"],
+    "category": "comparison",
+    "answerable": true
+  },
+  {
+    "id": "q29",
+    "question": "Name the three dimensions of the RAG Triad evaluation framework.",
+    "expected_pages": [10],
+    "reference_answer": "Context Relevance, Faithfulness (Groundedness), and Answer Relevance.",
+    "key_terms": ["Context Relevance", "Faithfulness", "Answer Relevance"],
+    "category": "fact",
+    "answerable": true
+  },
+  {
+    "id": "q30",
+    "question": "How much does a single question swing accuracy in a 40-question evaluation set versus a 5-question smoke test?",
+    "expected_pages": [11],
+    "reference_answer": "Each question shifts accuracy by 2.5 percentage points at 40 questions versus 20 percentage points at 5 questions.",
+    "key_terms": ["2.5", "20"],
+    "category": "fact",
+    "answerable": true
+  },
+  {
+    "id": "q31",
+    "question": "Why should evaluation questions avoid verbatim sentences copied from the PDF?",
+    "expected_pages": [11],
+    "reference_answer": "Verbatim phrasing artificially inflates both keyword and embedding retrieval scores.",
+    "key_terms": ["inflates", "verbatim"],
+    "category": "conceptual",
+    "answerable": true
+  },
+  {
+    "id": "q32",
+    "question": "What are typical CPU latencies for MiniLM query encoding and flat FAISS search under 5,000 chunks?",
+    "expected_pages": [12],
+    "reference_answer": "Query encoding takes about 10 to 40 ms on CPU, and flat FAISS lookup takes 1 to 5 ms.",
+    "key_terms": ["10", "40 ms", "1 to 5 ms"],
+    "category": "fact",
+    "answerable": true
+  },
+  {
+    "id": "q33",
+    "question": "Estimate the API cost for 1,000 queries with 500-token chunks, top-K = 4, and the pricing example given in the handbook.",
+    "expected_pages": [12],
+    "reference_answer": "At ~2,300 total tokens per turn ($0.15/1M input, $0.60/1M output), 1,000 queries cost roughly $0.41.",
+    "key_terms": ["2,300", "0.41"],
+    "category": "fact",
+    "answerable": true
+  },
+  {
+    "id": "q34",
+    "question": "How much Docker image size is saved by installing CPU-only PyTorch wheels instead of default CUDA wheels?",
+    "expected_pages": [13],
+    "reference_answer": "Roughly 1.5 to 2 GB smaller compared to CUDA-enabled PyTorch images that often exceed 4 GB.",
+    "key_terms": ["1.5", "2 GB", "cpu"],
+    "category": "fact",
+    "answerable": true
+  },
+  {
+    "id": "q35",
+    "question": "What server address and health check endpoint should Streamlit use inside Docker containers?",
+    "expected_pages": [13],
+    "reference_answer": "Bind to --server.address=0.0.0.0 on port 8501 with headless=true, and poll /_stcore/health for HEALTHCHECK.",
+    "key_terms": ["0.0.0.0", "8501", "_stcore/health"],
+    "category": "fact",
+    "answerable": true
+  },
+  {
+    "id": "q36",
+    "question": "Who won the 2022 FIFA World Cup final and what was the penalty shootout score?",
+    "expected_pages": [],
+    "reference_answer": "I don't know based on the provided document.",
+    "key_terms": [],
+    "category": "out_of_scope",
+    "answerable": false
+  },
+  {
+    "id": "q37",
+    "question": "What is the recommended oven temperature and baking time for sourdough bread?",
+    "expected_pages": [],
+    "reference_answer": "I don't know based on the provided document.",
+    "key_terms": [],
+    "category": "out_of_scope",
+    "answerable": false
+  },
+  {
+    "id": "q38",
+    "question": "Explain the tax brackets for married couples filing jointly in Canada during 2025.",
+    "expected_pages": [],
+    "reference_answer": "I don't know based on the provided document.",
+    "key_terms": [],
+    "category": "out_of_scope",
+    "answerable": false
+  },
+  {
+    "id": "q39",
+    "question": "What were Apple's total iPhone revenues in Q4 2024?",
+    "expected_pages": [],
+    "reference_answer": "I don't know based on the provided document.",
+    "key_terms": [],
+    "category": "out_of_scope",
+    "answerable": false
+  },
+  {
+    "id": "q40",
+    "question": "How do you treat severe bacterial pneumonia with intravenous antibiotics?",
+    "expected_pages": [],
+    "reference_answer": "I don't know based on the provided document.",
+    "key_terms": [],
+    "category": "out_of_scope",
+    "answerable": false
+  }
+]
