@@ -1,4 +1,4 @@
-"""Unit tests for DocuQuery ingestion, chunking, vector math, RAG chain, and eval metrics."""
+"""Unit tests for Page Lantern ingestion, chunking, vector math, RAG chain, and eval metrics."""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ import pytest
 from langchain_core.documents import Document
 from langchain_core.embeddings import Embeddings
 from langchain_core.language_models.fake_chat_models import FakeListChatModel
+from pypdf import PdfReader
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 SRC_DIR = ROOT_DIR / "src"
@@ -140,8 +141,16 @@ def test_vector_store_and_rag_pipeline_grounding() -> None:
     fake_llm = FakeListChatModel(responses=["RRF merges BM25 and dense rankings using k=60 (p. 7)."])
     resp = pipeline.ask("How does RRF combine BM25?", llm=fake_llm)
     assert not resp.abstained
-    assert 7 in resp.source_pages
+    assert len(resp.chunks) == 2
+    assert resp.source_pages == [7]
     assert "k=60" in resp.answer
+
+    for answer in ("RRF merges rankings.", "RRF merges rankings (p. 7) (p. 99)."):
+        model = FakeListChatModel(responses=[answer])
+        unsupported = pipeline.ask("How does RRF combine BM25?", llm=model)
+        assert unsupported.abstained
+        assert unsupported.source_pages == []
+        assert unsupported.answer == ABSTENTION_PHRASE
 
     # Out-of-scope short-circuits before calling LLM
     oos_resp = pipeline.ask("sourdough baking recipe", llm=FakeListChatModel(responses=["SHOULD NOT CALL"]))
@@ -184,6 +193,7 @@ def test_sample_pdf_loads_when_present() -> None:
     pdf_path = ROOT_DIR / "sample_docs" / "rag_technical_guide.pdf"
     if not pdf_path.exists():
         pytest.skip("Sample PDF not generated yet")
+    assert len(PdfReader(pdf_path, strict=True).pages) == 14
     result = load_pdf_path(pdf_path)
     assert result.total_pages == 14
     assert not result.looks_scanned

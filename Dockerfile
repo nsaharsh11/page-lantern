@@ -1,4 +1,4 @@
-# Lean CPU-only Docker image for DocuQuery RAG (local Docker & Hugging Face Spaces compatible)
+# Lean CPU-only Docker image for Page Lantern (local Docker & Hugging Face Spaces compatible)
 FROM python:3.11-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \

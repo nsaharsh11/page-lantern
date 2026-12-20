@@ -1,4 +1,4 @@
-"""Configuration dataclasses and defaults for DocuQuery RAG."""
+"""Configuration dataclasses and defaults for Page Lantern."""
 
 from __future__ import annotations
 
@@ -18,12 +18,9 @@ DEFAULT_MODELS: dict[str, list[str]] = {
     "groq": [
         "llama-3.1-8b-instant",
         "llama-3.3-70b-versatile",
-        "mixtral-8x7b-32768",
     ],
     "gemini": [
-        "gemini-2.0-flash",
-        "gemini-1.5-flash",
-        "gemini-1.5-pro",
+        "gemini-3.5-flash-lite",
     ],
     "openai": [
         "gpt-4o-mini",

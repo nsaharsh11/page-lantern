@@ -1,4 +1,4 @@
-"""Quantitative evaluation script for DocuQuery RAG retrieval and optional LLM answers."""
+"""Quantitative evaluation script for Page Lantern retrieval and optional LLM answers."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ SRC_DIR = ROOT_DIR / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from docuquery.config import LLMConfig, RAGConfig  # noqa: E402
+from docuquery.config import LLMConfig, RAGConfig, recommended_min_similarity  # noqa: E402
 from docuquery.ingestion import load_pdf_path  # noqa: E402
 from docuquery.llm import create_chat_model  # noqa: E402
 from docuquery.rag_chain import RAGPipeline, is_abstention  # noqa: E402
@@ -74,10 +74,12 @@ def evaluate_retrieval(
     chunk_size: int = 500,
     chunk_overlap: int = 75,
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2",
-    min_similarity: float = 0.15,
+    min_similarity: float | None = None,
 ) -> tuple[RetrievalSummary, list[dict[str, Any]], RAGPipeline]:
     """Run deterministic retrieval benchmark and return summary + per-question rows."""
     ingestion = load_pdf_path(pdf_path)
+    if min_similarity is None:
+        min_similarity = recommended_min_similarity(embedding_model)
     cfg = RAGConfig(
         chunk_size=chunk_size,
         chunk_overlap=chunk_overlap,
@@ -195,7 +197,7 @@ def evaluate_generation(
             ans_total += 1
             f1_scores.append(compute_token_f1(resp.answer, item["reference_answer"]))
             term_recalls.append(compute_term_recall(resp.answer, item.get("key_terms", [])))
-            if re.search(r"\bp\.\s*\d+", resp.answer.lower()) or resp.source_pages:
+            if resp.source_pages:
                 citation_hits += 1
         else:
             oos_total += 1
@@ -218,7 +220,7 @@ def evaluate_generation(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Evaluate DocuQuery RAG retrieval and answer quality.")
+    parser = argparse.ArgumentParser(description="Evaluate Page Lantern retrieval and answer quality.")
     parser.add_argument("--pdf", type=Path, default=DEFAULT_PDF)
     parser.add_argument("--dataset", type=Path, default=DEFAULT_DATASET)
     parser.add_argument("--chunk-size", type=int, default=500)
@@ -228,7 +230,7 @@ def main() -> None:
         type=str,
         default="sentence-transformers/all-MiniLM-L6-v2",
     )
-    parser.add_argument("--min-similarity", type=float, default=0.15)
+    parser.add_argument("--min-similarity", type=float, help="Override the embedding model threshold.")
     parser.add_argument("--with-llm", action="store_true", help="Also evaluate LLM answers.")
     parser.add_argument("--provider", type=str, default="groq")
     parser.add_argument("--model", type=str, default=None)
@@ -262,7 +264,7 @@ def main() -> None:
     print(f"MRR@5:               {summary.mrr_at_5:.4f}")
     print(f"Avg top-1 (in-scope):{summary.avg_top1_score_answerable:.4f}")
     print(f"Avg top-1 (OOS):     {summary.avg_top1_score_oos:.4f}")
-    print(f"OOS threshold reject:{summary.oos_rejection_rate * 100:.1f}% (min_sim={args.min_similarity})")
+    print(f"OOS threshold reject:{summary.oos_rejection_rate * 100:.1f}% (min_sim={pipeline.rag_config.min_similarity})")
     print(f"Avg retrieval time:  {summary.avg_retrieval_ms:.2f} ms")
     print(f"Index build time:    {summary.index_time_s:.2f} s")
 

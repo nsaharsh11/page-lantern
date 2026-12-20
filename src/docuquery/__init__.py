@@ -1,4 +1,4 @@
-"""DocuQuery: Source-grounded PDF Q&A chatbot powered by RAG."""
+"""Page Lantern: Source-grounded PDF Q&A chatbot powered by RAG."""
 
 from .config import (
     DEFAULT_MODELS,

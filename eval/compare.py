@@ -134,7 +134,7 @@ def plot_comparisons(chunk_results: list[dict], embed_results: list[dict], out_p
     )
 
     fig.suptitle(
-        "DocuQuery Retrieval Benchmark — 35 Answerable Questions (14-page RAG Guide)",
+        "Page Lantern Retrieval Benchmark — 35 Answerable Questions (14-page RAG Guide)",
         fontsize=12.5,
         fontweight="bold",
         color="#0F172A",
